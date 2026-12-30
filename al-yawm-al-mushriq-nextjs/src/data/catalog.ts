@@ -1,85 +1,101 @@
-export interface StoreContactConfig {
-  brandName: string;
-  city: string;
-  whatsappDisplay: string;
-  whatsappPhone: string;
-  whatsappUrl: string;
-  mapUrl: string;
-}
-
-export const STORE_CONTACT: StoreContactConfig = {
-  brandName: "مكتبة طيبة",
-  city: "المدينة المنورة",
-  whatsappDisplay: "0557914190",
-  whatsappPhone: "966557914190",
-  whatsappUrl: "https://wa.me/966557914190",
-  mapUrl: "https://share.google/O9DLpSvL0Qs8AdOsu",
+export const STORE_CONFIG = {
+  name: "اليوم المشرق",
+  subtitle: "مكتبة وقرطاسية",
+  cityBadge: "توصيل إلى المدينة المنورة | استلام من الفرع",
+  promoBar: "عروض العودة الدراسية: خصومات تصل إلى 40% على المستلزمات المكتبية والمدرسية",
+  whatsappNumber: "966557914190",
+  mapsUrl: "https://share.google/O9DLpSvL0Qs8AdOsu",
+  logoSrc: "/logo.png",
+  heroBannerSrc: "/hero-banner.jpg",
 };
-
-export interface ProductItem {
-  id: string;
-  name: string;
-  category: "قرطاسية" | "كتب" | "إلكترونيات" | "مستلزمات مكتبية";
-  price: number;
-  badge: string;
-  description: string;
-}
 
 export const CATEGORIES = [
   "الكل",
-  "قرطاسية",
-  "كتب",
-  "إلكترونيات",
-  "مستلزمات مكتبية",
-] as const;
+  "الكتب والروايات",
+  "الأدوات المدرسية",
+  "الأدوات المكتبية",
+  "الرسم والفنون",
+  "الشنط والمستلزمات",
+  "الألعاب التعليمية",
+  "الملحقات المكتبية",
+  "عروض التوفير",
+];
 
-export const CATALOG: ProductItem[] = [
+export const QUICK_SEARCHES = [
+  "دفاتر سلك A4",
+  "أقلام حبر",
+  "حقائب ظهر",
+  "ورق تصوير",
+  "ألوان أكريليك",
+];
+
+export const BRANDS = [
+  { name: "روكو Roco", tag: "روكو" },
+  { name: "فابر كاستل Faber-Castell", tag: "FC" },
+  { name: "يوني بول Uniball", tag: "uni" },
+  { name: "كانسون Canson", tag: "Canson" },
+  { name: "إتش بي HP", tag: "hp" },
+  { name: "ستيدلر Staedtler", tag: "S" },
+  { name: "روترينغ Rotring", tag: "rOtring" },
+];
+
+export interface Product {
+  id: string;
+  title: string;
+  brand: string;
+  category: string;
+  rating: string;
+  reviewsCount?: number;
+  price: number;
+  oldPrice?: number;
+  badge?: string;
+  image: string;
+  tabs: Array<"bestseller" | "new" | "deals" | "online" | "tags">;
+}
+
+export const PRODUCTS: Product[] = [
   {
-    id: "nb-01",
-    name: "طقم دفاتر طيبة الجامعي (4 قطع)",
-    category: "قرطاسية",
-    price: 48,
+    id: "faber-36",
+    title: "علبة ألوان خشبية فابر كاستل (36 لون)",
+    brand: "فابر كاستل",
+    category: "الرسم والفنون",
+    rating: "4.9",
+    price: 72.0,
+    image: "/prod-faber.jpg",
+    tabs: ["bestseller", "online"],
+  },
+  {
+    id: "bag-school",
+    title: "حقيبة ظهر مدرسية مقاومة للماء متعددة الجيوب",
+    brand: "روكو",
+    category: "الشنط والمستلزمات",
+    rating: "4.7",
+    price: 129.0,
+    oldPrice: 160.0,
     badge: "الأكثر مبيعاً",
-    description: "ورق سميك مريح للكتابة بتجليد متين مناسب لطلاب جامعة طيبة والمدارس.",
+    image: "/prod-bag.jpg",
+    tabs: ["bestseller", "deals"],
   },
   {
-    id: "pen-02",
-    name: "علبة أقلام حبر جاف فاخرة",
-    category: "قرطاسية",
-    price: 29,
-    badge: "جديد",
-    description: "كتابة سلسة دون تلطيخ مع قبضة مريحة للاستخدام اليومي.",
+    id: "uniball-12",
+    title: "طقم أقلام حبر جاف يوني بول (12 قلم)",
+    brand: "يوني بول",
+    category: "الأدوات المدرسية",
+    rating: "4.9",
+    price: 28.5,
+    image: "/prod-uniball.jpg",
+    tabs: ["bestseller", "new", "tags"],
   },
   {
-    id: "calc-03",
-    name: "آلة حاسبة علمية متقدمة",
-    category: "إلكترونيات",
-    price: 95,
-    badge: "موصى به",
-    description: "شاشة عالية الوضوح مناسبة للهندسة والعلوم والمحاسبة.",
-  },
-  {
-    id: "audio-04",
-    name: "سماعة لاسلكية بعزل ضوضاء",
-    category: "إلكترونيات",
-    price: 189,
-    badge: "عرض خاص",
-    description: "بطارية طويلة وصوت نقي للمذاكرة والاجتماعات عن بُعد.",
-  },
-  {
-    id: "book-05",
-    name: "مفكرة سفر وتدوين جلدية",
-    category: "كتب",
-    price: 65,
-    badge: "المدينة المنورة",
-    description: "تصميم أنيق مثالي للزوار والمعتمرين وهواة القراءة والتدوين.",
-  },
-  {
-    id: "desk-06",
-    name: "منظم مكتب خشبي متكامل",
-    category: "مستلزمات مكتبية",
-    price: 79,
-    badge: "للشركات",
-    description: "ترتيب عملي للأقلام، الأوراق، والملاحظات اليومية.",
+    id: "notebooks-a4",
+    title: "طقم دفاتر سلك جامعية A4 (6 حبات)",
+    brand: "روكو",
+    category: "الأدوات المدرسية",
+    rating: "4.8",
+    reviewsCount: 120,
+    price: 54.0,
+    oldPrice: 75.0,
+    image: "/prod-notebooks.jpg",
+    tabs: ["bestseller", "deals", "new"],
   },
 ];
